@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Smart Inspection Station - design tokens
+   Direction: industrial control room. Deep charcoal, hairline structure,
+   one precision-instrument brand accent. Semantic colour is reserved for verdicts
+   so PASS/FAIL always reads instantly. No gradients, no glows.
+   ========================================================================= */
+@theme {
+  /* --- surfaces (darkest -> lightest) --- */
+  --color-void:        #08090b;
+  --color-sunken:      #0b0d10;
+  --color-surface:     #0f1216;
+  --color-raised:      #14181d;
+  --color-overlay:     #1a1f26;
+
+  /* --- structure --- */
+  --color-line:        #1e232b;
+  --color-line-strong: #2b323c;
+
+  /* --- ink --- */
+  --color-ink:         #e9ecf1;
+  --color-ink-2:       #99a2ae;
+  --color-ink-3:       #626b79;
+
+  /* --- brand accent: precision instrument teal --- */
+  --color-brand:      #35c9b5;
+  --color-brand-dim:  #1d6b62;
+
+  /* --- semantic verdicts --- */
+  --color-pass:        #3dd68c;
+  --color-pass-dim:    #163d2a;
+  --color-fail:        #f05a5a;
+  --color-warn:        #e9a13b;
+  --color-info:        #6aa9ff;
+
+  /* --- typography --- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- type scale (8 steps; use these, not one-off px values) --- */
+  --text-micro:   9.5px;   /* mono tags, image captions   */
+  --text-mini:    10.5px;  /* eyebrow labels, mono meta   */
+  --text-caption: 11.5px;  /* secondary body, hints       */
+  --text-body:    12px;    /* tables, dense body          */
+  --text-title:   13px;    /* card + panel titles         */
+  --text-heading: 14px;    /* page title                  */
+  --text-metric:  25px;    /* KPI numerals                */
+  --text-display: 30px;    /* primary score readout       */
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+}
+
+/* =========================================================================
+   shadcn/ui semantic token bridge.
+   shadcn primitives speak in --background/--primary/--border etc.  We map
+   those onto the charcoal palette above so every imported component inherits
+   this product's design language instead of shadcn's stock slate theme.
+   ========================================================================= */
+:root {
+  --radius: 0.625rem;
+
+  --background:            var(--color-void);
+  --foreground:            var(--color-ink);
+
+  --card:                  var(--color-surface);
+  --card-foreground:       var(--color-ink);
+
+  --popover:               var(--color-overlay);
+  --popover-foreground:    var(--color-ink);
+
+  --primary:               var(--color-brand);
+  --primary-foreground:    #04110f;
+
+  --secondary:             var(--color-raised);
+  --secondary-foreground:  var(--color-ink);
+
+  --muted:                 var(--color-raised);
+  --muted-foreground:      var(--color-ink-2);
+
+  --accent:                var(--color-overlay);
+  --accent-foreground:     var(--color-ink);
+
+  --destructive:           var(--color-fail);
+  --destructive-foreground: #140404;
+
+  --border:                var(--color-line);
+  --input:                 var(--color-line-strong);
+  --ring:                  var(--color-brand);
+
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-pass);
+  --chart-3: var(--color-warn);
+  --chart-4: var(--color-info);
+  --chart-5: var(--color-fail);
+}
+
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+
+  html { color-scheme: dark; }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Numbers must never jitter as live values update. */
+  .tnum, table, .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  ::selection { background: var(--color-brand-dim); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-void); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border: 2px solid var(--color-void);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #39414d; }
+}
+
+@layer components {
+  /* Hairline card: the core surface of the whole product. */
+  .panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+  .panel-raised {
+    background-color: var(--color-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  /* Small uppercase section label - used sparingly, with wide tracking. */
+  .label-eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  /* Technical grid backdrop for image viewports. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .checker {
+    background-image:
+      linear-gradient(45deg, #0d0f12 25%, transparent 25%),
+      linear-gradient(-45deg, #0d0f12 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #0d0f12 75%),
+      linear-gradient(-45deg, transparent 75%, #0d0f12 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

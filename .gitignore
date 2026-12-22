@@ -1,0 +1,45 @@
+# ---- Python / backend ----
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# ---- Datasets: MVTec AD is CC BY-NC-SA 4.0 (non-commercial).
+# NEVER commit or redistribute dataset images. Fetch locally via scripts/fetch_bottle.py
+backend/data/datasets/
+
+# ---- Runtime artifacts ----
+backend/data/station.db
+backend/data/station.db-wal
+backend/data/station.db-shm
+backend/data/uploads/
+backend/data/artifacts/
+backend/data/models/
+backend/results/
+lightning_logs/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+.vite/
+
+# ---- Secrets: never commit a real environment file ----
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# ---- Build caches ----
+*.tsbuildinfo
+
+# ---- Editors / OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Database backups (contain local inspection history)
+backend/data/backups/
