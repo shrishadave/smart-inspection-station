@@ -1,0 +1,24 @@
+# Smart Inspection Station - backend dependencies (Python 3.11 only).
+#
+# torch and torchvision are deliberately NOT listed here. They must be installed
+# first, from the PyTorch CPU index, or the resolver pulls a multi-gigabyte CUDA
+# build that this CPU-only stack cannot use:
+#
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r backend/requirements.txt
+#
+# Anomalib supplies opencv-python-headless; do NOT also install opencv-python
+# (duplicate cv2 conflict).
+
+anomalib==2.9.1
+
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+pydantic-settings
+pillow
+
+# Test-only, kept here so CI installs one dependency set.
+pytest
+httpx

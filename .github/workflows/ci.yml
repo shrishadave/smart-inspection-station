@@ -24,15 +24,15 @@ jobs:
           # 3.12+ has no PyTorch/Anomalib wheels for this stack.
           python-version: "3.11"
           cache: pip
+          # The dependency file lives under backend/, not at the repository root.
+          cache-dependency-path: backend/requirements.txt
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           # CPU index first, so the resolver cannot pull a CUDA build.
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install anomalib==2.9.1
-          pip install fastapi "uvicorn[standard]" python-multipart sqlalchemy \
-                      pydantic-settings pillow pytest httpx
+          pip install -r backend/requirements.txt
 
       - name: Show versions
         run: |

@@ -224,13 +224,15 @@ Everything below was measured on the development machine - no GPU was used at an
 py -3.11 -m venv backend\.venv
 backend\.venv\Scripts\python -m pip install --upgrade pip
 backend\.venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-backend\.venv\Scripts\pip install anomalib==2.9.1
-backend\.venv\Scripts\pip install fastapi "uvicorn[standard]" python-multipart sqlalchemy pydantic-settings pillow pytest httpx
+backend\.venv\Scripts\pip install -r backend\requirements.txt
 ```
 
 Install **torch from the CPU index first** so Anomalib's resolver cannot pull a CUDA
-build. Anomalib supplies `opencv-python-headless`; do **not** also install
-`opencv-python` (duplicate `cv2` conflict).
+build - that is why `torch` and `torchvision` are not listed in
+[`backend/requirements.txt`](backend/requirements.txt), which holds every other
+dependency and is the single list CI installs from. Anomalib supplies
+`opencv-python-headless`; do **not** also install `opencv-python` (duplicate `cv2`
+conflict).
 
 ### 2. Datasets
 
