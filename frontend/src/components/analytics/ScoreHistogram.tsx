@@ -3,7 +3,7 @@ import {
 } from "recharts";
 import type { Distribution } from "@/types/api";
 
-const AXIS = { stroke: "var(--color-ink-3)", fontSize: 10.5, fontFamily: "var(--font-mono)" };
+const AXIS = { stroke: "var(--color-ink-3)", fontSize: 10, fontFamily: "var(--font-mono)" };
 
 export function ScoreHistogram({ data }: { data: Distribution }) {
   const rows = data.bins.map((b) => ({
@@ -15,10 +15,19 @@ export function ScoreHistogram({ data }: { data: Distribution }) {
 
   return (
     <ResponsiveContainer width="100%" height={240}>
-      <BarChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
+      <BarChart data={rows} margin={{ top: 18, right: 6, bottom: 0, left: -10 }}>
         <CartesianGrid stroke="var(--color-line)" vertical={false} />
-        <XAxis dataKey="bin" tick={AXIS} tickLine={false} axisLine={false} minTickGap={16} />
-        <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} width={38} />
+        <XAxis
+          dataKey="bin"
+          tick={AXIS}
+          tickLine={false}
+          axisLine={false}
+          minTickGap={16}
+          /* On a phone there is no room for 20 bin labels; show the ends and
+             let the bars carry the shape. */
+          interval="preserveStartEnd"
+        />
+        <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} width={34} />
         <Tooltip
           cursor={{ fill: "rgba(255,255,255,0.035)" }}
           contentStyle={{

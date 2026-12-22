@@ -210,7 +210,7 @@ export default function ModelPage() {
             onClick={() => start.mutate()}
             disabled={running || start.isPending || selectedId == null}
             className={cn(
-              "mt-3 flex w-full items-center justify-center gap-2 rounded-[7px] px-3 py-2 text-body font-semibold transition-colors",
+              "mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[7px] px-3 text-body font-semibold transition-colors",
               running
                 ? "cursor-not-allowed border border-line bg-raised text-ink-3"
                 : "bg-brand text-[#04110f] hover:bg-brand/90",
@@ -280,7 +280,7 @@ export default function ModelPage() {
                     toast.success(`Model #${m.id} activated`);
                   }}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-[6px] border px-2.5 py-1.5 text-left transition-colors",
+                    "flex min-h-[44px] w-full items-center gap-2 rounded-[6px] border px-2.5 text-left transition-colors mouse:min-h-0 mouse:py-1.5",
                     m.is_active
                       ? "border-brand-dim bg-brand/5"
                       : "border-line hover:bg-raised",

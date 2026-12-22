@@ -37,6 +37,7 @@ Trained model weights produced from that dataset are derived works of it, are
 not redistributed here, and are subject to the dataset's terms rather than to
 this licence.
 
-Two screenshots in docs/screenshots/ (inspect.png and history.png) contain
-rendered MVTec AD imagery and are likewise CC BY-NC-SA 4.0 rather than MIT. See
-docs/screenshots/ATTRIBUTION.md for the full breakdown and attribution.
+Four screenshots in docs/screenshots/ (inspect.png, history.png and their
+mobile/ counterparts) contain rendered MVTec AD imagery and are likewise
+CC BY-NC-SA 4.0 rather than MIT. See docs/screenshots/ATTRIBUTION.md for the
+full breakdown and attribution.

@@ -41,7 +41,7 @@ def test_borderline_score_goes_to_review():
 
 
 def test_whole_frame_anomaly_is_out_of_scope_not_fail():
-    """The reported Bisleri case: score inside the defect range, but 99.75% area."""
+    """An unrelated product: score inside the defect range, but 99.75% area."""
     v, flags = decide(score=25.95, area_ratio=0.9975, cal=CAL)
     assert v == OUT_OF_SCOPE
     assert "anomaly_covers_frame" in [f.code for f in flags]

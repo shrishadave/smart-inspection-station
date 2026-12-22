@@ -117,7 +117,7 @@ export function PolicyMetricsPanel({
 
       <button
         onClick={() => setShowMethod((v) => !v)}
-        className="mt-2 flex items-center gap-1.5 text-caption text-ink-3 transition-colors hover:text-ink-2"
+        className="mt-2 flex min-h-[44px] items-center gap-1.5 text-caption text-ink-3 transition-colors hover:text-ink-2 mouse:min-h-[26px]"
       >
         <Info className="size-3.5" strokeWidth={2} />
         How these are calculated

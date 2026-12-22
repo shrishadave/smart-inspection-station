@@ -10,14 +10,31 @@ const NAV = [
   { to: "/model", label: "Model", icon: Boxes, hint: "Train + calibrate" },
 ];
 
-export function Sidebar() {
+/**
+ * Permanent rail from `lg` up; a slide-in drawer below it. The same markup serves
+ * both so navigation never diverges between layouts.
+ */
+export function Sidebar({
+  open = false,
+  onNavigate,
+}: {
+  open?: boolean;
+  onNavigate?: () => void;
+}) {
   return (
     <aside
-      className="fixed inset-y-0 left-0 z-30 flex w-[232px] flex-col border-r border-line bg-sunken max-lg:hidden"
+      id="station-nav"
       aria-label="Primary"
+      aria-hidden={!open ? undefined : false}
+      className={cn(
+        "fixed inset-y-0 left-0 z-40 flex w-[280px] max-w-[85vw] flex-col border-r border-line bg-sunken",
+        "transition-transform duration-200 ease-out will-change-transform",
+        "lg:w-[232px] lg:translate-x-0",
+        open ? "translate-x-0 shadow-2xl" : "-translate-x-full",
+      )}
     >
       {/* Brand */}
-      <div className="flex h-[57px] items-center gap-2.5 border-b border-line px-5">
+      <div className="flex h-[57px] shrink-0 items-center gap-2.5 border-b border-line px-5">
         <div className="grid size-7 place-items-center rounded-[5px] border border-brand-dim bg-brand/10">
           <ScanLine className="size-[15px] text-brand" strokeWidth={2.2} />
         </div>
@@ -30,18 +47,18 @@ export function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-0.5 p-3">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
         <div className="label-eyebrow px-2 pb-2 pt-1">Workspace</div>
         {NAV.map(({ to, label, icon: Icon, hint }) => (
           <NavLink
             key={to}
             to={to}
+            onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                "group flex items-center gap-3 rounded-[7px] px-2.5 py-2 text-title transition-colors",
-                isActive
-                  ? "bg-raised text-ink"
-                  : "text-ink-2 hover:bg-raised/60 hover:text-ink",
+                // 44px tall on touch, tighter on the desktop rail.
+                "group flex min-h-[44px] items-center gap-3 rounded-[7px] px-2.5 text-body transition-colors mouse:min-h-[36px]",
+                isActive ? "bg-raised text-ink" : "text-ink-2 hover:bg-raised/60 hover:text-ink",
               )
             }
           >
@@ -52,7 +69,7 @@ export function Sidebar() {
                   strokeWidth={2}
                 />
                 <span className="flex-1 font-medium">{label}</span>
-                <span className="text-micro text-ink-3 opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="text-micro text-ink-3 opacity-0 transition-opacity group-hover:opacity-100 max-lg:hidden">
                   {hint}
                 </span>
               </>
@@ -61,7 +78,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="border-t border-line px-5 py-3.5">
+      <div className="shrink-0 border-t border-line px-5 py-3.5">
         <p className="font-mono text-micro leading-relaxed tracking-wide text-ink-3">
           PATCHCORE / RESNET18
           <br />

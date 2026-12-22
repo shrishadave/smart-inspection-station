@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Compact controls are for mouse users on a wide window. A touch device keeps
+   44px targets no matter how wide it is - an iPad in landscape is 1024px+ but is
+   still driven by a fingertip. `pointer: fine` is the primary input device, so a
+   laptop with a touchscreen and a trackpad still gets the dense desktop layout. */
+@custom-variant mouse (@media (min-width: 1024px) and (pointer: fine));
+
 /* =========================================================================
    Smart Inspection Station - design tokens
    Direction: industrial control room. Deep charcoal, hairline structure,
@@ -47,6 +53,10 @@
   --text-heading: 14px;    /* page title                  */
   --text-metric:  25px;    /* KPI numerals                */
   --text-display: 30px;    /* primary score readout       */
+
+  /* Narrow-phone breakpoint: 375px devices keep single-column layouts,
+     anything a little wider can afford two. */
+  --breakpoint-xs: 400px;
 
   --radius-xs: 4px;
   --radius-sm: 6px;

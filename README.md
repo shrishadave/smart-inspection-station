@@ -85,9 +85,19 @@ The Model screen reports the deployed policy: AUROC with its confidence interval
 coverage, REVIEW rate, decided and coverage-adjusted metrics, the decision bounds and the
 measured orientation range.
 
-> **Licensing note:** `inspect.png` and `history.png` contain imagery derived from the
-> MVTec AD dataset (CC BY-NC-SA 4.0, MVTec Software GmbH). The other three screenshots
-> contain interface text and charts only. See
+### Mobile
+
+The console is fully responsive from 375px up: the sidebar becomes a slide-in drawer,
+History switches from a table to cards, and the defect compare slider is touch-driven.
+
+| Inspection result | Navigation | Analytics |
+|---|---|---|
+| ![Mobile inspect](docs/screenshots/mobile/inspect.png) | ![Mobile navigation](docs/screenshots/mobile/navigation.png) | ![Mobile analytics](docs/screenshots/mobile/analytics.png) |
+
+> **Licensing note:** four screenshots - `inspect.png`, `history.png` and their
+> `mobile/` counterparts - contain imagery derived from the MVTec AD dataset
+> (CC BY-NC-SA 4.0, MVTec Software GmbH). The other seven contain interface text and
+> charts only. Per-file determination:
 > [docs/screenshots/ATTRIBUTION.md](docs/screenshots/ATTRIBUTION.md).
 
 ---
@@ -390,9 +400,9 @@ live on the product profile, not in environment variables.
 **The MVTec AD dataset is not.** It is licensed by MVTec Software GmbH under
 **CC BY-NC-SA 4.0** (non-commercial), is **not redistributed here**, and must be obtained
 from [MVTec](https://www.mvtec.com/company/research/datasets/mvtec-ad). Trained model
-weights derived from it, and the two screenshots that contain dataset-derived imagery
-(`docs/screenshots/inspect.png` and `history.png`), are subject to the dataset's terms
-rather than to the MIT licence - see
+weights derived from it, and the four screenshots that contain dataset-derived imagery
+(`inspect.png`, `history.png` and their `mobile/` counterparts), are subject to the
+dataset's terms rather than to the MIT licence - see
 [docs/screenshots/ATTRIBUTION.md](docs/screenshots/ATTRIBUTION.md).
 
 > Paul Bergmann, Michael Fauser, David Sattlegger, Carsten Steger.

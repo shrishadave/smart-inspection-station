@@ -70,7 +70,7 @@ export function Dropzone({
         type="button"
         onClick={() => input.current?.click()}
         disabled={disabled || busy}
-        className="mt-3.5 rounded-[7px] border border-line-strong bg-raised px-3.5 py-1.5 text-body font-medium text-ink transition-colors hover:border-brand-dim hover:bg-overlay disabled:cursor-not-allowed"
+        className="mt-3.5 min-h-[44px] rounded-[7px] border border-line-strong bg-raised px-4 text-body font-medium text-ink transition-colors hover:border-brand-dim hover:bg-overlay disabled:cursor-not-allowed mouse:min-h-0 sm:px-3.5 sm:py-1.5"
       >
         Choose file
       </button>

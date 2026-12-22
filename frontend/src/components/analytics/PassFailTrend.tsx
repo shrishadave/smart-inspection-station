@@ -3,12 +3,12 @@ import {
 } from "recharts";
 import type { TimeBucket } from "@/types/api";
 
-const AXIS = { stroke: "var(--color-ink-3)", fontSize: 10.5, fontFamily: "var(--font-mono)" };
+const AXIS = { stroke: "var(--color-ink-3)", fontSize: 10, fontFamily: "var(--font-mono)" };
 
 export function PassFailTrend({ data }: { data: TimeBucket[] }) {
   return (
     <ResponsiveContainer width="100%" height={240}>
-      <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
+      <AreaChart data={data} margin={{ top: 8, right: 6, bottom: 0, left: -10 }}>
         <defs>
           <linearGradient id="gPass" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--color-pass)" stopOpacity={0.35} />
@@ -28,8 +28,9 @@ export function PassFailTrend({ data }: { data: TimeBucket[] }) {
           </linearGradient>
         </defs>
         <CartesianGrid stroke="var(--color-line)" vertical={false} />
-        <XAxis dataKey="bucket" tick={AXIS} tickLine={false} axisLine={false} minTickGap={28} />
-        <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} width={38} />
+        <XAxis dataKey="bucket" tick={AXIS} tickLine={false} axisLine={false}
+               minTickGap={28} interval="preserveStartEnd" />
+        <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} width={34} />
         <Tooltip
           cursor={{ stroke: "var(--color-line-strong)" }}
           contentStyle={{

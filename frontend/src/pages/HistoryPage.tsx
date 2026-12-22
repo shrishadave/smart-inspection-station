@@ -10,7 +10,7 @@ import { DefectTable } from "@/components/inspection/DefectTable";
 import { api, artifactUrl } from "@/lib/api";
 import { useProduct } from "@/products/ProductContext";
 import { cn } from "@/lib/utils";
-import { dateTime, ms, pct } from "@/lib/format";
+import { dateTime, ms, pct, timeAgo } from "@/lib/format";
 import type { Inspection, Verdict } from "@/types/api";
 
 const PAGE = 20;
@@ -66,14 +66,14 @@ export default function HistoryPage() {
   return (
     <div className="space-y-4">
       {/* filter bar */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex gap-0.5 rounded-[7px] border border-line bg-sunken p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="flex max-w-full gap-0.5 overflow-x-auto rounded-[7px] border border-line bg-sunken p-0.5">
           {FILTERS.map((f) => (
             <button
               key={f.label}
               onClick={() => { setVerdict(f.value); setPage(0); }}
               className={cn(
-                "rounded-[5px] px-3 py-1 text-body font-medium transition-colors",
+                "min-h-[44px] min-w-[44px] shrink-0 rounded-[5px] px-3 text-body font-medium transition-colors mouse:min-h-0 mouse:min-w-0 mouse:py-1",
                 verdict === f.value ? "bg-raised text-ink" : "text-ink-3 hover:text-ink-2",
               )}
             >
@@ -101,14 +101,62 @@ export default function HistoryPage() {
             body="Run a part on the Inspect screen and it will appear here with its score, verdict and defect map."
           />
         ) : (
+          <>
+          {/* Phones get cards: a 10-column table cannot be made legible at 375px,
+              and sideways-scrolling a table is a poor way to scan results. */}
+          <ul className="divide-y divide-line sm:hidden">
+            {items.map((r) => (
+              <li key={r.id}>
+                <button
+                  onClick={() => setOpen(r)}
+                  className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-raised/45"
+                >
+                  <img
+                    src={artifactUrl(r.id, "overlay")}
+                    alt=""
+                    className="size-11 shrink-0 rounded-[5px] border border-line object-cover"
+                    loading="lazy"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-body text-ink">{r.filename}</span>
+                    <span className="mt-0.5 block font-mono text-micro text-ink-3 tnum">
+                      {/* An out-of-scope upload has no score on the validated
+                          scale, so it is omitted rather than shown as a dash. */}
+                      {[
+                        `#${r.id}`,
+                        r.verdict === "OUT_OF_SCOPE" ? null : r.normalized_score.toFixed(3),
+                        timeAgo(r.created_at),
+                      ]
+                        .filter(Boolean)
+                        .join("  ·  ")}
+                    </span>
+                  </span>
+                  <VerdictBadge verdict={r.verdict} size="sm" />
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hidden w-full overflow-x-auto sm:block">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-line bg-raised/50">
-                {["", "ID", "File", "Score", "Verdict", "Defects", "Area", "Latency", "When", ""].map(
-                  (h, i) => (
-                    <th key={i} className="label-eyebrow px-3 py-2.5 font-semibold">{h}</th>
-                  ),
-                )}
+                {[
+                  { h: "", cls: "" },
+                  { h: "ID", cls: "hidden sm:table-cell" },
+                  { h: "File", cls: "" },
+                  { h: "Score", cls: "" },
+                  { h: "Verdict", cls: "" },
+                  { h: "Defects", cls: "hidden lg:table-cell" },
+                  { h: "Area", cls: "hidden xl:table-cell" },
+                  { h: "Latency", cls: "hidden xl:table-cell" },
+                  { h: "When", cls: "hidden md:table-cell" },
+                  { h: "", cls: "" },
+                ].map(({ h, cls }, i) => (
+                  <th key={i} className={cn("label-eyebrow px-2 py-2.5 font-semibold sm:px-3", cls)}>
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -126,7 +174,7 @@ export default function HistoryPage() {
                   }}
                   className="cursor-pointer border-b border-line transition-colors last:border-0 hover:bg-raised/45"
                 >
-                  <td className="py-2 pl-3">
+                  <td className="py-2 pl-2 sm:pl-3">
                     <img
                       src={artifactUrl(r.id, "overlay")}
                       alt=""
@@ -134,9 +182,9 @@ export default function HistoryPage() {
                       loading="lazy"
                     />
                   </td>
-                  <td className="px-3 font-mono text-caption text-ink-3">#{r.id}</td>
-                  <td className="max-w-[200px] truncate px-3 text-body text-ink-2">{r.filename}</td>
-                  <td className="px-3 font-mono text-body tnum">
+                  <td className="hidden px-3 font-mono text-caption text-ink-3 sm:table-cell">#{r.id}</td>
+                  <td className="max-w-[110px] truncate px-2 text-body text-ink-2 sm:max-w-[200px] sm:px-3">{r.filename}</td>
+                  <td className="px-2 font-mono text-body tnum sm:px-3">
                     <span
                       className={
                         r.verdict === "FAIL"
@@ -151,20 +199,20 @@ export default function HistoryPage() {
                       {r.verdict === "OUT_OF_SCOPE" ? "-" : r.normalized_score.toFixed(3)}
                     </span>
                   </td>
-                  <td className="px-3"><VerdictBadge verdict={r.verdict} size="sm" /></td>
-                  <td className="px-3 font-mono text-body text-ink-2 tnum">{r.defect_count}</td>
-                  <td className="px-3 font-mono text-body text-ink-2 tnum">
+                  <td className="px-2 sm:px-3"><VerdictBadge verdict={r.verdict} size="sm" /></td>
+                  <td className="hidden px-3 font-mono text-body text-ink-2 tnum lg:table-cell">{r.defect_count}</td>
+                  <td className="hidden px-3 font-mono text-body text-ink-2 tnum xl:table-cell">
                     {pct(r.defect_area_ratio, 2)}
                   </td>
-                  <td className="px-3 font-mono text-body text-ink-2 tnum">{ms(r.latency_ms)}</td>
-                  <td className="px-3 text-caption whitespace-nowrap text-ink-3">
+                  <td className="hidden px-3 font-mono text-body text-ink-2 tnum xl:table-cell">{ms(r.latency_ms)}</td>
+                  <td className="hidden px-3 text-caption whitespace-nowrap text-ink-3 md:table-cell">
                     {dateTime(r.created_at)}
                   </td>
                   <td className="px-3">
                     <button
                       aria-label={`Delete inspection ${r.id}`}
                       onClick={(e) => { e.stopPropagation(); del.mutate(r.id); }}
-                      className="rounded p-1 text-ink-3 transition-colors hover:bg-fail/10 hover:text-fail"
+                      className="grid size-11 place-items-center rounded text-ink-3 transition-colors hover:bg-fail/10 hover:text-fail mouse:size-8"
                     >
                       <Trash2 className="size-3.5" strokeWidth={2} />
                     </button>
@@ -173,6 +221,8 @@ export default function HistoryPage() {
               ))}
             </tbody>
           </table>
+          </div>
+          </>
         )}
       </div>
 
@@ -181,7 +231,7 @@ export default function HistoryPage() {
           <button
             disabled={page === 0}
             onClick={() => setPage((p) => p - 1)}
-            className="rounded-[6px] border border-line bg-raised px-3 py-1 text-body text-ink-2 disabled:opacity-40"
+            className="min-h-[44px] rounded-[6px] border border-line bg-raised px-4 text-body text-ink-2 disabled:opacity-40 mouse:min-h-0 mouse:py-1"
           >
             Previous
           </button>
@@ -191,7 +241,7 @@ export default function HistoryPage() {
           <button
             disabled={page + 1 >= pages}
             onClick={() => setPage((p) => p + 1)}
-            className="rounded-[6px] border border-line bg-raised px-3 py-1 text-body text-ink-2 disabled:opacity-40"
+            className="min-h-[44px] rounded-[6px] border border-line bg-raised px-4 text-body text-ink-2 disabled:opacity-40 mouse:min-h-0 mouse:py-1"
           >
             Next
           </button>
@@ -208,12 +258,12 @@ export default function HistoryPage() {
             role="dialog"
             aria-modal="true"
             aria-label={`Inspection ${open.id} detail`}
-            className="h-full w-[520px] max-w-full overflow-y-auto border-l border-line bg-surface p-5"
+            className="h-full w-full overflow-y-auto border-line bg-surface p-4 sm:w-[520px] sm:border-l sm:p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-mono text-title text-ink">#{open.id} {open.filename}</h2>
+              <div className="min-w-0">
+                <h2 className="truncate font-mono text-title text-ink">#{open.id} {open.filename}</h2>
                 <p className="mt-0.5 text-caption text-ink-3">{dateTime(open.created_at)}</p>
               </div>
               <VerdictBadge verdict={open.verdict} />
@@ -221,7 +271,7 @@ export default function HistoryPage() {
 
             {open.flags.length > 0 && <FlagList flags={open.flags} className="mt-4" />}
 
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
+            <div className="mt-4 grid grid-cols-1 gap-2.5 xs:grid-cols-2">
               {(["original", "overlay", "heatmap", "mask"] as const).map((k) => (
                 <figure key={k} className="overflow-hidden rounded-[7px] border border-line">
                   <img src={artifactUrl(open.id, k)} alt={k} className="block w-full" />

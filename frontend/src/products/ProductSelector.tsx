@@ -25,7 +25,9 @@ export function ProductSelector() {
     };
   }, [open]);
 
-  if (isLoading) return <div className="h-8 w-56 animate-pulse rounded-[7px] bg-raised" />;
+  if (isLoading) {
+    return <div className="h-11 w-28 animate-pulse rounded-[7px] bg-raised mouse:h-8 mouse:w-56" />;
+  }
 
   return (
     <div ref={ref} className="relative">
@@ -34,10 +36,10 @@ export function ProductSelector() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex h-8 items-center gap-2.5 rounded-[7px] border border-line bg-sunken px-2.5 transition-colors hover:border-line-strong"
+        className="flex h-11 min-w-0 max-w-[46vw] items-center gap-2 rounded-[7px] border border-line bg-sunken px-2.5 transition-colors hover:border-line-strong sm:max-w-[32vw] mouse:h-8 mouse:max-w-none mouse:gap-2.5"
       >
         <Package className="size-3.5 shrink-0 text-ink-3" strokeWidth={2} />
-        <span className="flex items-center gap-2 min-w-0">
+        <span className="flex min-w-0 items-center gap-2">
           {selected && <StatusDot status={selected.status} />}
           <span className="truncate text-body font-medium text-ink">
             {selected?.name ?? "Select product"}
@@ -53,7 +55,7 @@ export function ProductSelector() {
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 z-40 mt-1.5 w-[340px] overflow-hidden rounded-[9px] border border-line-strong bg-overlay shadow-2xl"
+          className="fixed inset-x-3 top-[62px] z-50 overflow-hidden rounded-[9px] border border-line-strong bg-overlay shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-1.5 sm:w-[340px]"
         >
           <div className="label-eyebrow border-b border-line px-3 py-2">
             Product profile
@@ -66,7 +68,7 @@ export function ProductSelector() {
                   aria-selected={p.id === selected?.id}
                   onClick={() => { select(p.id); setOpen(false); }}
                   className={cn(
-                    "flex w-full items-start gap-2.5 rounded-[6px] px-2.5 py-2 text-left transition-colors",
+                    "flex w-full items-start gap-2.5 rounded-[6px] px-2.5 py-2.5 text-left transition-colors min-h-[44px] mouse:min-h-0 sm:py-2",
                     p.id === selected?.id ? "bg-raised" : "hover:bg-raised/60",
                   )}
                 >

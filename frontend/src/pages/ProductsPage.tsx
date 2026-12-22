@@ -112,7 +112,7 @@ function ProductCard({
           onClick={onSelect}
           disabled={isSelected}
           className={cn(
-            "flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-body font-medium transition-colors",
+            "flex min-h-[44px] items-center gap-1.5 rounded-[7px] px-3.5 text-body font-medium transition-colors mouse:min-h-0 mouse:py-1.5",
             isSelected
               ? "cursor-default border border-brand-dim bg-brand/10 text-brand"
               : "border border-line bg-raised text-ink-2 hover:text-ink",
@@ -125,7 +125,7 @@ function ProductCard({
           onClick={onTrain}
           disabled={busy || !p.dataset_present}
           title={!p.dataset_present ? "Fetch the dataset first" : undefined}
-          className="flex items-center gap-1.5 rounded-[7px] bg-brand px-3 py-1.5 text-body font-semibold text-[#04110f] transition-colors hover:bg-brand/90 disabled:cursor-not-allowed disabled:bg-raised disabled:text-ink-3"
+          className="flex min-h-[44px] items-center gap-1.5 rounded-[7px] bg-brand px-3.5 text-body font-semibold text-[#04110f] transition-colors hover:bg-brand/90 disabled:cursor-not-allowed disabled:bg-raised disabled:text-ink-3 mouse:min-h-0 mouse:py-1.5"
         >
           <Play className="size-3.5" strokeWidth={2.4} />
           {isTrainingThis ? "Training..." : p.model_count ? "Retrain" : "Train"}
@@ -134,7 +134,7 @@ function ProductCard({
         {!p.is_builtin && (
           <button
             onClick={onArchive}
-            className="flex items-center gap-1.5 rounded p-1.5 text-ink-3 transition-colors hover:bg-fail/10 hover:text-fail"
+            className="grid size-11 place-items-center rounded text-ink-3 transition-colors hover:bg-fail/10 hover:text-fail mouse:size-8"
             aria-label={`Archive ${p.name}`}
           >
             <Archive className="size-3.5" strokeWidth={2} />
@@ -165,14 +165,14 @@ function NewProductDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-void/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-end bg-void/70 p-3 backdrop-blur-sm sm:place-items-center sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Add product profile"
-        className="w-[460px] max-w-full rounded-[11px] border border-line-strong bg-surface"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-[11px] border border-line-strong bg-surface sm:w-[460px]"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-center justify-between border-b border-line px-4 py-3">
@@ -194,7 +194,7 @@ function NewProductDialog({ onClose }: { onClose: () => void }) {
                 value={form[key]}
                 placeholder={placeholder}
                 onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                className="mt-1.5 w-full rounded-[7px] border border-line bg-sunken px-3 py-2 text-body text-ink outline-none focus:border-brand-dim"
+                className="mt-1.5 min-h-[44px] w-full rounded-[7px] border border-line bg-sunken px-3 text-body text-ink outline-none focus:border-brand-dim"
               />
             </label>
           ))}
@@ -219,14 +219,14 @@ function NewProductDialog({ onClose }: { onClose: () => void }) {
         <footer className="flex justify-end gap-2 border-t border-line px-4 py-3">
           <button
             onClick={onClose}
-            className="rounded-[7px] border border-line bg-raised px-3 py-1.5 text-body text-ink-2"
+            className="min-h-[44px] rounded-[7px] border border-line bg-raised px-4 text-body text-ink-2 mouse:min-h-0 mouse:py-1.5"
           >
             Cancel
           </button>
           <button
             onClick={() => create.mutate()}
             disabled={!form.slug || !form.name || !form.category || create.isPending}
-            className="rounded-[7px] bg-brand px-3 py-1.5 text-body font-semibold text-[#04110f] disabled:cursor-not-allowed disabled:bg-raised disabled:text-ink-3"
+            className="min-h-[44px] rounded-[7px] bg-brand px-4 text-body font-semibold text-[#04110f] disabled:cursor-not-allowed disabled:bg-raised disabled:text-ink-3 mouse:min-h-0 mouse:py-1.5"
           >
             Create product
           </button>
@@ -276,7 +276,7 @@ export default function ProductsPage() {
         </p>
         <button
           onClick={() => setAdding(true)}
-          className="flex shrink-0 items-center gap-1.5 rounded-[7px] border border-line bg-raised px-3 py-1.5 text-body font-medium text-ink transition-colors hover:border-brand-dim"
+          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[7px] border border-line bg-raised px-3.5 text-body font-medium text-ink transition-colors hover:border-brand-dim mouse:min-h-0 mouse:py-1.5"
         >
           <Plus className="size-3.5" strokeWidth={2.4} />
           Add product
