@@ -20,7 +20,20 @@ evaluation metrics, and a model is never used to judge a product it was not trai
   <img alt="Tests" src="https://img.shields.io/badge/tests-167%20backend%20%2B%2026%20frontend-3DD68C">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT%20(code)-blue">
 </p>
+<h2>Contents</h2>
 
+- [What makes it different](#what-makes-it-different)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Results](#results)
+- [Hardware and benchmarks](#hardware-and-benchmarks)
+- [Quick start](#quick-start-windows)
+- [Demonstration walkthrough](#demonstration-walkthrough)
+- [Reproducing the evaluation](#reproducing-the-evaluation)
+- [Documentation](#documentation)
+- [Configuration](#configuration)
+- [API](#api)
+- [Licensing](#licensing)
 ---
 
 ## What makes it different
